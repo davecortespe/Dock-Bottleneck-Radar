@@ -1,12 +1,6 @@
 import type { SimulationSnapshot } from "../domain/types";
+import { formatHours } from "../utils/formatters";
 import { InfoTip } from "./InfoTip";
-
-function formatHours(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) {
-    return "N/A";
-  }
-  return `${value.toFixed(2)} h`;
-}
 
 export function KpiPanel({
   snapshot,
@@ -88,7 +82,9 @@ export function KpiPanel({
           {throughputDelta >= 0 ? "+" : ""}
           {Math.round(throughputDelta)}
         </span>
-        <span className="tile-sub">Required {Math.round(metrics.requiredThroughputPerHour)} units/h</span>
+        <span className="tile-sub">
+          Required {Math.round(metrics.requiredThroughputPerHour)} units/h
+        </span>
       </div>
       <div className="kpi-tile tile-wide">
         <span className="tile-label tile-label-row">
@@ -99,7 +95,8 @@ export function KpiPanel({
           />
         </span>
         <span className="tile-sub">
-          {bottleneck.nodeId} at {Math.round(bottleneck.utilization * 100)}% utilization
+          {bottleneck.nodeId} at {Math.round(bottleneck.utilization * 100)}%
+          utilization
         </span>
         <button className="kpi-button" onClick={onShowBottleneck}>
           Show Bottleneck
@@ -113,7 +110,9 @@ export function KpiPanel({
             content="Highest utilization across nodes. High brittleness means one disruption can trigger broad congestion."
           />
         </span>
-        <span className={`tile-value ${brittleness > 95 ? "value-danger" : "value-primary"}`}>
+        <span
+          className={`tile-value ${brittleness > 95 ? "value-danger" : "value-primary"}`}
+        >
           {brittleness}
         </span>
         <span className="tile-sub">{metrics.verdict}</span>
@@ -126,8 +125,12 @@ export function KpiPanel({
             content="Live operational summary: backlog size, estimated clear time, and render performance."
           />
         </span>
-        <span className="tile-sub">Backlog {Math.round(metrics.backlogUnits)} units</span>
-        <span className="tile-sub">Clear in {formatHours(metrics.timeToClearBacklogHours)}</span>
+        <span className="tile-sub">
+          Backlog {Math.round(metrics.backlogUnits)} units
+        </span>
+        <span className="tile-sub">
+          Clear in {formatHours(metrics.timeToClearBacklogHours)}
+        </span>
         <span className="tile-sub">Render {fps} FPS</span>
       </div>
       <div className="kpi-tile">
@@ -139,7 +142,9 @@ export function KpiPanel({
           />
         </span>
         <span className={`tile-value ${dockToStockTone}`}>
-          {dockToStockWorstHours === null ? "Blocked" : `${dockToStockWorstHours.toFixed(1)}h`}
+          {dockToStockWorstHours === null
+            ? "Blocked"
+            : `${dockToStockWorstHours.toFixed(1)}h`}
         </span>
         <span className="tile-sub">Target: &lt; 24h</span>
         <span className="tile-sub">

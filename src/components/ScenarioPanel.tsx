@@ -1,5 +1,6 @@
 import type { SimulationParameters } from "../domain/types";
 import type { StoredScenario } from "../hooks/useScenarioLibrary";
+import { formatDate } from "../utils/formatters";
 
 type Props = {
   scenarioName: string;
@@ -41,24 +42,24 @@ export function ScenarioPanel({
           <div key={scenario.id} className="scenario-item">
             <div className="scenario-meta">
               <div className="scenario-name">{scenario.name}</div>
-              <div className="scenario-date">{formatDate(scenario.createdAtIso)}</div>
+              <div className="scenario-date">
+                {formatDate(scenario.createdAtIso)}
+              </div>
             </div>
             <div className="scenario-buttons">
-              <button onClick={() => onLoadScenario(scenario.params)}>Load</button>
-              <button onClick={() => onDuplicateScenario(scenario.id)}>Duplicate</button>
-              <button onClick={() => onDeleteScenario(scenario.id)}>Delete</button>
+              <button onClick={() => onLoadScenario(scenario.params)}>
+                Load
+              </button>
+              <button onClick={() => onDuplicateScenario(scenario.id)}>
+                Duplicate
+              </button>
+              <button onClick={() => onDeleteScenario(scenario.id)}>
+                Delete
+              </button>
             </div>
           </div>
         ))}
       </div>
     </div>
   );
-}
-
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) {
-    return "Unknown date";
-  }
-  return date.toLocaleString();
 }
