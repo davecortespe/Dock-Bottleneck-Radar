@@ -20,6 +20,37 @@ export function ComparisonPanel({
   onToggleGhostOverlay,
   onExportCsv
 }: Props) {
+  const deltas: Array<{
+    label: string;
+    value: number | null;
+    betterWhenPositive: boolean;
+    precision?: number;
+  }> = comparison
+    ? [
+        {
+          label: "Throughput Delta (units/h)",
+          value: comparison.delta.throughputPerHour,
+          betterWhenPositive: true
+        },
+        {
+          label: "Backlog Delta (units)",
+          value: comparison.delta.backlogUnits,
+          betterWhenPositive: false
+        },
+        {
+          label: "Peak Queue Delta (units)",
+          value: comparison.delta.peakQueueUnits,
+          betterWhenPositive: false
+        },
+        {
+          label: "Time To Clear Delta (h)",
+          value: comparison.delta.timeToClearHours,
+          betterWhenPositive: false,
+          precision: 2
+        }
+      ]
+    : [];
+
   return (
     <div className="comparison-panel">
       <div className="comparison-header">
@@ -64,27 +95,15 @@ export function ComparisonPanel({
 
       {comparison && (
         <div className="comparison-grid">
-          <MetricDelta
-            label="Throughput Delta (units/h)"
-            value={comparison.delta.throughputPerHour}
-            betterWhenPositive
-          />
-          <MetricDelta
-            label="Backlog Delta (units)"
-            value={comparison.delta.backlogUnits}
-            betterWhenPositive={false}
-          />
-          <MetricDelta
-            label="Peak Queue Delta (units)"
-            value={comparison.delta.peakQueueUnits}
-            betterWhenPositive={false}
-          />
-          <MetricDelta
-            label="Time To Clear Delta (h)"
-            value={comparison.delta.timeToClearHours}
-            betterWhenPositive={false}
-            precision={2}
-          />
+          {deltas.map((metric) => (
+            <MetricDelta
+              key={metric.label}
+              label={metric.label}
+              value={metric.value}
+              betterWhenPositive={metric.betterWhenPositive}
+              precision={metric.precision}
+            />
+          ))}
         </div>
       )}
     </div>
@@ -127,4 +146,3 @@ function MetricDelta({
     </div>
   );
 }
-

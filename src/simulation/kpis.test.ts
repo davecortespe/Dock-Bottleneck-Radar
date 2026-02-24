@@ -131,6 +131,7 @@ function mockSnapshot(
       requiredThroughputPerHour: 0,
       actualThroughputPerHour: 0,
       backlogUnits: dockQueue + receivingQueue + putawayQueue,
+      inSystemStockUnits: receivingQueue + putawayQueue,
       peakQueueUnits: 0,
       timeToClearBacklogHours: null,
       verdict: "Stable"

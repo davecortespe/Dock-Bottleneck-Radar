@@ -66,6 +66,8 @@ export class InboundSimulationEngine {
       this.state.outsideQueueUnits +
       this.state.receivingStagingUnits +
       this.state.receivedStagedUnits;
+    const inSystemStockUnits =
+      this.state.receivingStagingUnits + this.state.receivedStagedUnits;
 
     const recentSum = this.state.recentCompletions.reduce(
       (sum, value) => sum + value,
@@ -153,6 +155,7 @@ export class InboundSimulationEngine {
         requiredThroughputPerHour,
         actualThroughputPerHour,
         backlogUnits,
+        inSystemStockUnits,
         peakQueueUnits: this.state.peakOutsideQueueUnits,
         timeToClearBacklogHours,
         verdict

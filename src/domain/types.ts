@@ -37,6 +37,7 @@ export interface SimulationMetrics {
   requiredThroughputPerHour: number;
   actualThroughputPerHour: number;
   backlogUnits: number;
+  inSystemStockUnits: number;
   peakQueueUnits: number;
   timeToClearBacklogHours: number | null;
   verdict: Verdict;
@@ -58,17 +59,17 @@ export interface SimulationSnapshot {
 }
 
 export const DEFAULT_PARAMETERS: SimulationParameters = {
-  arrivalRatePerHour: 180,
+  arrivalRatePerHour: 20,
   horizonHours: 8,
   shiftHours: 8,
   overtimeEnabled: false,
   dockDoors: 3,
-  unloadMinutesPerUnit: 1.2,
+  unloadMinutesPerUnit: 10,
   receivingStagingCapacity: 280,
   receivers: 4,
-  receiveMinutesPerUnit: 1.6,
+  receiveMinutesPerUnit: 10,
   receiverEfficiency: 1,
-  receivedStagedCapacity: 240,
+  receivedStagedCapacity: 40,
   forklifts: 3,
-  putawayMinutesPerUnit: 1.5
+  putawayMinutesPerUnit: 15
 };
