@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { SimulationParameters } from "../domain/types";
 import type { StoredScenario } from "../hooks/useScenarioLibrary";
+import { formatDate } from "../utils/format";
 
 type Props = {
   scenarioName: string;
@@ -101,12 +102,4 @@ export function ScenarioPanel({
       </div>
     </div>
   );
-}
-
-function formatDate(iso: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) {
-    return "Unknown date";
-  }
-  return date.toLocaleString();
 }

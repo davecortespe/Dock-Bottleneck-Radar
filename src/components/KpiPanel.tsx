@@ -1,13 +1,7 @@
 import { useState, type ReactNode } from "react";
 import type { SimulationSnapshot } from "../domain/types";
+import { formatHours } from "../utils/format";
 import { InfoTip } from "./InfoTip";
-
-function formatHours(value: number | null): string {
-  if (value === null || !Number.isFinite(value)) {
-    return "N/A";
-  }
-  return `${value.toFixed(2)} h`;
-}
 
 export function KpiPanel({
   snapshot,
